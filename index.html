@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Crumbs — Homemade Bakes, Made with Love</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --cream:#FFF8F0;--warm:#F5E6D3;--brown:#8B6914;--dark:#3E2723;
+  --accent:#D4A574;--gold:#C4956A;--text:#4A3728;--light-text:#7A6555;
+  --white:#FFFFFF;--shadow:0 4px 24px rgba(62,39,35,.10);
+  --radius:16px;--transition:.3s cubic-bezier(.4,0,.2,1);
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--text);line-height:1.6;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+/* Fade-in on scroll */
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,248,240,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(212,165,116,.15);padding:0 24px;transition:box-shadow var(--transition)}
+nav.scrolled{box-shadow:0 2px 20px rgba(62,39,35,.08)}
+.nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-brand{font-weight:800;font-size:1.25rem;color:var(--dark);letter-spacing:-.5px}
+.nav-brand span{color:var(--gold)}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{font-size:.9rem;font-weight:500;color:var(--light-text);transition:color var(--transition)}
+.nav-links a:hover{color:var(--brown)}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.nav-hamburger span{width:22px;height:2px;background:var(--dark);border-radius:2px;transition:var(--transition)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;background:linear-gradient(170deg,var(--cream) 0%,var(--warm) 50%,#F0D9C4 100%);position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-120px;right:-120px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle,rgba(212,165,116,.18),transparent 70%)}
+.hero::after{content:'';position:absolute;bottom:-80px;left:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(196,149,106,.12),transparent 70%)}
+.hero-content{position:relative;z-index:1;max-width:640px}
+.hero-badge{display:inline-block;background:rgba(212,165,116,.2);color:var(--brown);font-size:.8rem;font-weight:600;padding:6px 16px;border-radius:50px;margin-bottom:20px;letter-spacing:.5px;text-transform:uppercase}
+.hero h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:800;color:var(--dark);line-height:1.1;margin-bottom:16px;letter-spacing:-1px}
+.hero h1 span{color:var(--gold);font-style:italic}
+.hero p{font-size:1.15rem;color:var(--light-text);margin-bottom:36px;max-width:480px;margin-left:auto;margin-right:auto}
+.hero-cta{display:inline-flex;align-items:center;gap:10px;background:var(--dark);color:var(--white);padding:16px 36px;border-radius:50px;font-size:1rem;font-weight:600;transition:all var(--transition);box-shadow:0 8px 32px rgba(62,39,35,.2)}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(62,39,35,.28);background:#2C1810}
+
+/* ── SECTION COMMON ── */
+section{padding:80px 24px}
+.section-header{text-align:center;margin-bottom:48px}
+.section-header h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;color:var(--dark);margin-bottom:8px;letter-spacing:-.5px}
+.section-header p{color:var(--light-text);font-size:1.05rem;max-width:480px;margin:auto}
+.container{max-width:1100px;margin:auto}
+
+/* ── MENU ── */
+.menu-section{background:var(--white)}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.menu-card{background:var(--cream);border-radius:var(--radius);overflow:hidden;transition:all var(--transition);cursor:pointer;border:1px solid rgba(212,165,116,.1)}
+.menu-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.menu-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden}
+.menu-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 60%,rgba(0,0,0,.04))}
+.menu-body{padding:20px}
+.menu-body h3{font-size:1.15rem;font-weight:700;color:var(--dark);margin-bottom:4px}
+.menu-body .desc{font-size:.88rem;color:var(--light-text);margin-bottom:12px}
+.menu-body .price-row{display:flex;align-items:center;justify-content:space-between}
+.menu-body .price{font-size:1.2rem;font-weight:800;color:var(--brown)}
+.menu-body .tag{font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;background:rgba(212,165,116,.18);color:var(--brown);padding:4px 10px;border-radius:50px}
+
+/* ── ABOUT ── */
+.about-section{background:var(--warm)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-img{height:360px;border-radius:var(--radius);display:flex;align-items:center;justify-content:center;font-size:6rem;background:linear-gradient(135deg,#F0D9C4,#E8C9AD);box-shadow:var(--shadow)}
+.about-text h3{font-size:1.6rem;font-weight:800;color:var(--dark);margin-bottom:16px}
+.about-text p{color:var(--light-text);margin-bottom:16px;font-size:1rem}
+.about-stats{display:flex;gap:32px;margin-top:24px}
+.stat{text-align:center}
+.stat .num{font-size:1.8rem;font-weight:800;color:var(--brown)}
+.stat .label{font-size:.78rem;color:var(--light-text);text-transform:uppercase;letter-spacing:.5px}
+
+/* ── ORDER FORM ── */
+.order-section{background:var(--white)}
+.order-wrapper{max-width:600px;margin:auto;background:var(--cream);border-radius:var(--radius);padding:40px;box-shadow:var(--shadow)}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--dark);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:14px 16px;border:1.5px solid rgba(212,165,116,.3);border-radius:12px;font-size:.95rem;font-family:inherit;background:var(--white);color:var(--text);transition:border-color var(--transition);outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--gold)}
+.form-group textarea{resize:vertical;min-height:80px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.btn-order{width:100%;padding:16px;background:#25D366;color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:all var(--transition);margin-top:8px}
+.btn-order:hover{background:#1EBE5A;transform:translateY(-1px);box-shadow:0 8px 24px rgba(37,211,102,.25)}
+.btn-order svg{width:22px;height:22px;fill:currentColor}
+
+/* ── TESTIMONIALS ── */
+.testimonials-section{background:var(--warm)}
+.testimonial-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.testimonial-card{background:var(--white);border-radius:var(--radius);padding:28px;box-shadow:0 2px 12px rgba(62,39,35,.05)}
+.testimonial-card .stars{color:#F5A623;font-size:1rem;margin-bottom:12px;letter-spacing:2px}
+.testimonial-card p{font-size:.95rem;color:var(--light-text);margin-bottom:16px;font-style:italic;line-height:1.7}
+.testimonial-card .author{font-weight:700;font-size:.88rem;color:var(--dark)}
+
+/* ── FLOATING WA ── */
+.wa-float{position:fixed;bottom:28px;right:28px;z-index:99;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.35);transition:all var(--transition);cursor:pointer;border:none}
+.wa-float:hover{transform:scale(1.08);box-shadow:0 6px 28px rgba(37,211,102,.45)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+.wa-float .pulse{position:absolute;inset:-4px;border-radius:50%;border:2px solid #25D366;animation:pulse 2s infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+
+/* ── FOOTER ── */
+footer{background:var(--dark);color:rgba(255,255,255,.6);text-align:center;padding:32px 24px}
+footer .brand{font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:8px}
+footer p{font-size:.82rem}
+footer a{color:var(--accent);font-weight:600}
+
+/* ── MOBILE ── */
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:64px;left:0;right:0;background:rgba(255,248,240,.98);backdrop-filter:blur(12px);flex-direction:column;padding:20px 24px;gap:16px;border-bottom:1px solid rgba(212,165,116,.15)}
+  .nav-links.open{display:flex}
+  .nav-hamburger{display:flex}
+  .about-grid{grid-template-columns:1fr}
+  .about-img{height:240px}
+  .form-row{grid-template-columns:1fr}
+  .order-wrapper{padding:24px}
+  .menu-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-inner">
+    <div class="nav-brand">Sweet <span>Crumbs</span> 🧁</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#menu" onclick="closeNav()">Menu</a></li>
+      <li><a href="#about" onclick="closeNav()">About</a></li>
+      <li><a href="#order" onclick="closeNav()">Order</a></li>
+      <li><a href="#reviews" onclick="closeNav()">Reviews</a></li>
+    </ul>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content reveal">
+    <div class="hero-badge">🇸🇬 Singapore Home Baker</div>
+    <h1>Freshly Baked<br>with <span>Love</span></h1>
+    <p>Handcrafted cookies, cakes &amp; pastries made from scratch in our home kitchen. Order for any occasion — we deliver islandwide!</p>
+    <a href="#order" class="hero-cta">Order Now ✨</a>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Our Menu</h2>
+      <p>Everything baked fresh to order. No preservatives, just honest homemade goodness.</p>
+    </div>
+    <div class="menu-grid">
+
+      <div class="menu-card reveal">
+        <div class="menu-img" style="background:linear-gradient(135deg,#F5DEB3,#DEB887)">🍪</div>
+        <div class="menu-body">
+          <h3>Chocolate Chip Cookies</h3>
+          <p class="desc">Chunky, chewy &amp; loaded with Belgian chocolate chips. Box of 12.</p>
+          <div class="price-row"><span class="price">$18</span><span class="tag">Bestseller</span></div>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-img" style="background:linear-gradient(135deg,#5C3317,#8B4513)">🟫</div>
+        <div class="menu-body">
+          <h3>Fudgy Brownies</h3>
+          <p class="desc">Rich, dense &amp; intensely chocolatey. Tray of 9 pieces.</p>
+          <div class="price-row"><span class="price">$22</span><span class="tag">Popular</span></div>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-img" style="background:linear-gradient(135deg,#FFE4E1,#FFB6C1)">🎂</div>
+        <div class="menu-body">
+          <h3>Strawberry Shortcake</h3>
+          <p class="desc">Light sponge layered with fresh cream &amp; strawberries. 6-inch round.</p>
+          <div class="price-row"><span class="price">$45</span><span class="tag">Celebration</span></div>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-img" style="background:linear-gradient(135deg,#FFFDD0,#FAFAD2)">🧁</div>
+        <div class="menu-body">
+          <h3>Vanilla Cupcakes</h3>
+          <p class="desc">Fluffy vanilla sponge with buttercream swirl. Box of 6.</p>
+          <div class="price-row"><span class="price">$24</span><span class="tag">Party Pack</span></div>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-img" style="background:linear-gradient(135deg,#D2B48C,#C4A882)">🥐</div>
+        <div class="menu-body">
+          <h3>Butter Croissants</h3>
+          <p class="desc">Flaky, golden &amp; buttery. Made with French butter. Pack of 4.</p>
+          <div class="price-row"><span class="price">$16</span><span class="tag">Weekend Only</span></div>
+        </div>
+      </div>
+
+      <div class="menu-card reveal">
+        <div class="menu-img" style="background:linear-gradient(135deg,#8FBC8F,#9ACD32)">🍵</div>
+        <div class="menu-body">
+          <h3>Matcha Burnt Cheesecake</h3>
+          <p class="desc">Creamy Uji matcha cheesecake with caramelised top. 6-inch.</p>
+          <div class="price-row"><span class="price">$38</span><span class="tag">New</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img reveal">👩‍🍳</div>
+      <div class="about-text reveal">
+        <h3>Baked from Our Home to Yours</h3>
+        <p>Hi! I'm a home baker based in Singapore, turning my passion for baking into something special. Every order is made from scratch using quality ingredients — no shortcuts, no preservatives.</p>
+        <p>Whether it's a birthday celebration, a corporate gift, or just a midweek treat, I put the same love and care into every batch. All items are baked to order so you always get them fresh!</p>
+        <div class="about-stats">
+          <div class="stat"><div class="num">500+</div><div class="label">Happy Customers</div></div>
+          <div class="stat"><div class="num">2,000+</div><div class="label">Orders Fulfilled</div></div>
+          <div class="stat"><div class="num">4.9★</div><div class="label">Average Rating</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section class="order-section" id="order">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>Place Your Order</h2>
+      <p>Fill in the details below and we'll confirm your order via WhatsApp!</p>
+    </div>
+    <div class="order-wrapper reveal">
+      <form id="orderForm" onsubmit="submitOrder(event)">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="custName" placeholder="e.g. Sarah Tan" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="custPhone" placeholder="e.g. 9123 4567" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Select Item</label>
+            <select id="custItem" required>
+              <option value="">Choose…</option>
+              <option>Chocolate Chip Cookies — $18</option>
+              <option>Fudgy Brownies — $22</option>
+              <option>Strawberry Shortcake — $45</option>
+              <option>Vanilla Cupcakes — $24</option>
+              <option>Butter Croissants — $16</option>
+              <option>Matcha Burnt Cheesecake — $38</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Quantity</label>
+            <input type="number" id="custQty" min="1" value="1" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Delivery / Collection Date</label>
+          <input type="date" id="custDate" required>
+        </div>
+        <div class="form-group">
+          <label>Special Requests <span style="font-weight:400;color:var(--light-text)">(optional)</span></label>
+          <textarea id="custNotes" placeholder="e.g. No nuts, add birthday message, etc."></textarea>
+        </div>
+        <button type="submit" class="btn-order">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.61.609l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.326-.726-6.012-1.956l-.42-.318-3.07 1.028 1.028-3.07-.318-.42A9.935 9.935 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          Send Order via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="reviews">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2>What Customers Say</h2>
+      <p>Don't just take our word for it 💛</p>
+    </div>
+    <div class="testimonial-grid">
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"The brownies were absolutely divine! So fudgy and rich. My colleagues couldn't stop raving about them. Already placing my next order!"</p>
+        <div class="author">— Michelle L.</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Ordered the strawberry shortcake for my mum's birthday. It was beautiful and tasted amazing. You can really tell it's made with love."</p>
+        <div class="author">— Daniel K.</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Best cookies in Singapore, hands down. Crispy edges, chewy centre — perfection. The matcha cheesecake is also a must-try!"</p>
+        <div class="author">— Priya S.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOATING WHATSAPP -->
+<a href="https://wa.me/6591234567" target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
+  <div class="pulse"></div>
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.625.846 5.059 2.284 7.034L.789 23.492a.5.5 0 00.61.609l4.458-1.495A11.952 11.952 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-2.24 0-4.326-.726-6.012-1.956l-.42-.318-3.07 1.028 1.028-3.07-.318-.42A9.935 9.935 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+</a>
+
+<!-- FOOTER -->
+<footer>
+  <div class="brand">Sweet Crumbs 🧁</div>
+  <p>Powered by <a href="#">YourBrand</a> · Made with 🤎 in Singapore</p>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 20));
+
+// Mobile nav
+function toggleNav() { document.getElementById('navLinks').classList.toggle('open'); }
+function closeNav() { document.getElementById('navLinks').classList.remove('open'); }
+
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }});
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Set min date to today
+document.getElementById('custDate').min = new Date().toISOString().split('T')[0];
+
+// Order form → WhatsApp
+function submitOrder(e) {
+  e.preventDefault();
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const item = document.getElementById('custItem').value;
+  const qty = document.getElementById('custQty').value;
+  const date = document.getElementById('custDate').value;
+  const notes = document.getElementById('custNotes').value.trim();
+
+  let msg = `🧁 *New Order — Sweet Crumbs*\n\n`;
+  msg += `*Name:* ${name}\n`;
+  msg += `*Phone:* ${phone}\n`;
+  msg += `*Item:* ${item}\n`;
+  msg += `*Qty:* ${qty}\n`;
+  msg += `*Date:* ${date}\n`;
+  if (notes) msg += `*Notes:* ${notes}\n`;
+  msg += `\nThank you! 💛`;
+
+  // Replace 6591234567 with the baker's actual WhatsApp number
+  const waURL = `https://wa.me/6591234567?text=${encodeURIComponent(msg)}`;
+  window.open(waURL, '_blank');
+}
+</script>
+</body>
+</html>
